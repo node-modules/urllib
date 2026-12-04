@@ -38,6 +38,22 @@ describe('options.stream.test.ts', () => {
     await cleanup();
   });
 
+  it.each([
+    ['redirect-to?status=307&url=/result', 307],
+    ['mock-status?status=500', 500],
+  ] as const)('does not replay a streamed upload on %s', async (path, status) => {
+    const url = _url + path;
+    const response = await urllib.request(url, {
+      method: 'POST',
+      content: Readable.from(['payload']),
+      followRedirect: true,
+      retry: 2,
+    });
+    assert.equal(response.status, status);
+    assert.deepEqual(response.requestUrls, [url]);
+    assert.equal(response.res.retries, 0);
+  });
+
   it('should post with stream', async () => {
     const response = await urllib.request(_url, {
       method: 'post',
