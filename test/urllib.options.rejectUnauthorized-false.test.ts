@@ -1,14 +1,14 @@
 import { strict as assert } from 'node:assert';
 import { once } from 'node:events';
-import { createSecureServer } from 'node:http2';
 import type { ServerHttp2Stream } from 'node:http2';
+import { createSecureServer } from 'node:http2';
 import type { AddressInfo } from 'node:net';
 
 import selfsigned from 'selfsigned';
 import { describe, it, beforeAll, afterAll } from 'vite-plus/test';
 
-import urllib, { HttpClient } from '../src/index.js';
 import type { RequestOptions } from '../src/index.js';
+import urllib, { HttpClient } from '../src/index.js';
 import { startServer } from './fixtures/server.js';
 
 describe('urllib.options.rejectUnauthorized-false.test.ts', () => {

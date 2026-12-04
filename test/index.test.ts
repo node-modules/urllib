@@ -4,6 +4,7 @@ import { parse as urlparse } from 'node:url';
 
 import { describe, it, beforeAll, afterAll, afterEach, beforeEach } from 'vite-plus/test';
 
+import type { Cookie } from '../src/index.js';
 import urllib, {
   HttpClient,
   getDefaultHttpClient,
@@ -17,7 +18,6 @@ import urllib, {
   parseCookie,
   Headers,
 } from '../src/index.js';
-import type { Cookie } from '../src/index.js';
 import { startServer } from './fixtures/server.js';
 import { readableToBytes } from './utils.js';
 
