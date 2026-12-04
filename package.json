@@ -48,10 +48,10 @@
     "bench": "vp test bench",
     "test-keepalive": "cross-env TEST_KEEPALIVE_COUNT=50 vp test run --reporter=dot --test-timeout 180000 keep-alive-header.test.ts",
     "cov": "vp test run --reporter=dot --coverage",
-    "ci": "vp run cov && vp run build:test && npm pack",
+    "ci": "vp run cov && vp run build:test && vp pm pack",
     "clean": "rm -rf dist && tsrs -b --clean",
     "prepublishOnly": "vp run build",
-    "prepare": "vp config",
+    "prepare": "vp config --no-agent",
     "fallow": "fallow dead-code --fail-on-issues",
     "check": "vp check",
     "check:fix": "vp check --fix"

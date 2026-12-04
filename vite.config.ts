@@ -63,6 +63,7 @@ export default defineConfig({
       'e18e/prefer-array-some': 'error',
       'e18e/prefer-static-regex': 'error',
       'e18e/prefer-string-fromcharcode': 'error',
+      'no-restricted-imports': ['error', { paths: ['vite', 'vitest'], patterns: ['vite/*', 'vitest/*'] }],
       'no-extend-native': 'warn',
       // Disable TypeScript rules
       'typescript/explicit-function-return-type': 'allow',

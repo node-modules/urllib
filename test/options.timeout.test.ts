@@ -4,13 +4,34 @@ import { createSecureServer } from 'node:http2';
 import type { AddressInfo } from 'node:net';
 
 import selfsigned from 'selfsigned';
-import { describe, it, beforeAll, afterAll } from 'vite-plus/test';
+import { describe, it, beforeAll, afterAll, vi } from 'vite-plus/test';
 
-import urllib, { HttpClientRequestTimeoutError, HttpClient } from '../src/index.js';
+import urllib, { HttpClientRequestTimeoutError, HttpClient, MockAgent } from '../src/index.js';
 import { startServer } from './fixtures/server.js';
 
 const pems = selfsigned.generate([], {
   keySize: 2048,
+});
+
+it.each([
+  { timeout: undefined, headers: 5000, body: 5000 },
+  { timeout: [0], headers: 0, body: 5000 },
+  { timeout: [3000, 0], headers: 3000, body: 0 },
+])('passes header and body timeouts to the dispatcher for $timeout', async ({ timeout, headers, body }) => {
+  const dispatcher = new MockAgent();
+  dispatcher.disableNetConnect();
+  dispatcher.get('http://localhost').intercept({ path: '/' }).reply(200);
+  const dispatch = vi.spyOn(dispatcher, 'dispatch');
+  try {
+    await urllib.request('http://localhost/', { dispatcher, timeout });
+    assert.equal(dispatch.mock.calls.length, 1);
+    const [[options]] = dispatch.mock.calls;
+    assert.equal(options.headersTimeout, headers);
+    assert.equal(options.bodyTimeout, body);
+  } finally {
+    dispatch.mockRestore();
+    await dispatcher.close();
+  }
 });
 
 describe('options.timeout.test.ts', () => {
