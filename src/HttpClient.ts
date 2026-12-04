@@ -1,5 +1,5 @@
-import diagnosticsChannel from 'node:diagnostics_channel';
 import type { Channel } from 'node:diagnostics_channel';
+import diagnosticsChannel from 'node:diagnostics_channel';
 import { EventEmitter } from 'node:events';
 import { createReadStream } from 'node:fs';
 import { STATUS_CODES } from 'node:http';
@@ -27,8 +27,8 @@ import pkg from '../package.json' with { type: 'json' };
 import { initDiagnosticsChannel } from './diagnosticsChannel.js';
 import type { FetchOpaque } from './FetchOpaqueInterceptor.js';
 import { FormData } from './FormData.js';
-import { HttpAgent } from './HttpAgent.js';
 import type { CheckAddressFunction } from './HttpAgent.js';
+import { HttpAgent } from './HttpAgent.js';
 import { HttpClientConnectTimeoutError, HttpClientRequestTimeoutError } from './HttpClientError.js';
 import type { IncomingHttpHeaders } from './IncomingHttpHeaders.js';
 import type { RequestURL, RequestOptions, HttpMethod, RequestMeta } from './Request.js';

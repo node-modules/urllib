@@ -1,19 +1,18 @@
 import { AsyncLocalStorage } from 'node:async_hooks';
 import { debuglog } from 'node:util';
 
-import { fetch as UndiciFetch, Request, Response, Agent, getGlobalDispatcher, Dispatcher } from 'undici';
 import type { RequestInfo, RequestInit } from 'undici';
+import { fetch as UndiciFetch, Request, Response, Agent, getGlobalDispatcher, Dispatcher } from 'undici';
 // eslint-disable-next-line @typescript-eslint/ban-ts-comment
 // @ts-ignore
 import { getResponseState } from 'undici/lib/web/fetch/response.js';
 
-import { BaseAgent } from './BaseAgent.js';
 import type { BaseAgentOptions } from './BaseAgent.js';
+import { BaseAgent } from './BaseAgent.js';
 import { initDiagnosticsChannel } from './diagnosticsChannel.js';
 import type { FetchOpaque } from './FetchOpaqueInterceptor.js';
-import { HttpAgent } from './HttpAgent.js';
 import type { HttpAgentOptions } from './HttpAgent.js';
-import { buildPoolStats, channels } from './HttpClient.js';
+import { HttpAgent } from './HttpAgent.js';
 import type {
   ClientOptions,
   PoolStat,
@@ -21,6 +20,7 @@ import type {
   ResponseDiagnosticsMessage,
   UndiciTimingInfo,
 } from './HttpClient.js';
+import { buildPoolStats, channels } from './HttpClient.js';
 import type { IncomingHttpHeaders } from './IncomingHttpHeaders.js';
 import type { FetchMeta, HttpMethod, RequestMeta } from './Request.js';
 import type { RawResponseWithMeta, SocketInfo } from './Response.js';

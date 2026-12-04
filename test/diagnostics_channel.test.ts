@@ -1,8 +1,8 @@
 import { strict as assert } from 'node:assert';
 import diagnosticsChannel from 'node:diagnostics_channel';
 import { once } from 'node:events';
-import { createSecureServer } from 'node:http2';
 import type { ServerHttp2Stream } from 'node:http2';
+import { createSecureServer } from 'node:http2';
 import type { AddressInfo } from 'node:net';
 import { Duplex } from 'node:stream';
 import { setTimeout as sleep } from 'node:timers/promises';
@@ -10,8 +10,8 @@ import { setTimeout as sleep } from 'node:timers/promises';
 import selfsigned from 'selfsigned';
 import { describe, it, beforeEach, afterEach } from 'vite-plus/test';
 
-import urllib, { HttpClient } from '../src/index.js';
 import type { RequestDiagnosticsMessage, ResponseDiagnosticsMessage } from '../src/index.js';
+import urllib, { HttpClient } from '../src/index.js';
 import symbols from '../src/symbols.js';
 import { startServer } from './fixtures/server.js';
 

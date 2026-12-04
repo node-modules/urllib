@@ -1,10 +1,10 @@
 import { strict as assert } from 'node:assert';
 import dns from 'node:dns';
 import { once } from 'node:events';
-import { sensitiveHeaders, createSecureServer } from 'node:http2';
 import type { Http2SecureServer, ServerHttp2Stream } from 'node:http2';
-import { createServer as createSecureHttp1Server } from 'node:https';
+import { sensitiveHeaders, createSecureServer } from 'node:http2';
 import type { Server as HttpsServer } from 'node:https';
+import { createServer as createSecureHttp1Server } from 'node:https';
 import type { AddressInfo } from 'node:net';
 import { PerformanceObserver } from 'node:perf_hooks';
 import { setTimeout as sleep } from 'node:timers/promises';
@@ -16,8 +16,8 @@ import undiciSymbols from 'undici/lib/core/symbols.js';
 import { describe, it, beforeAll, afterAll } from 'vite-plus/test';
 
 import { mergePoolStat, normalizePoolStatsKey } from '../src/HttpClient.js';
-import { HttpClient, getDefaultHttpClient, getGlobalDispatcher } from '../src/index.js';
 import type { RawResponseWithMeta } from '../src/index.js';
+import { HttpClient, getDefaultHttpClient, getGlobalDispatcher } from '../src/index.js';
 import { startServer } from './fixtures/server.js';
 
 const pems = selfsigned.generate([], {
