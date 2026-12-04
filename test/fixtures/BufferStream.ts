@@ -16,6 +16,7 @@ export class BufferStream extends Transform {
     this.offset = 0;
   }
 
+  // fallow-ignore-next-line unused-class-member
   _transform(chunk: Buffer, _: any, callback: any): void {
     const currentLength = this.offset;
     const chunkSize = chunk.length;
@@ -60,6 +61,7 @@ export class BufferStream extends Transform {
     return callback(null);
   }
 
+  // fallow-ignore-next-line unused-class-member
   _flush(callback: any): void {
     if (this.offset) {
       const chunk = Buffer.alloc(this.offset);
