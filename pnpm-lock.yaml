@@ -212,7 +212,7 @@ importers:
         version: 2.1.35
       qs:
         specifier: ^6.15.0
-        version: 6.17.1
+        version: 6.17.2
       type-fest:
         specifier: ^6.0.0
         version: 6.0.3
@@ -1439,8 +1439,8 @@ packages:
     engines: {node: '>= 20'}
     hasBin: true
 
-  qs@6.17.1:
-    resolution: {integrity: sha512-jd3COkaKVgGUW+ZHyEHCG9bH7RoaaiWuMgzsIBjUMVjLAaWGWpoUAVwljVvBHxRu/2qEHnadLGZrkutYUBPQJA==}
+  qs@6.17.2:
+    resolution: {integrity: sha512-bvpC1/FAyCs9N4zOou5SfKHfyzEnDadNuspMmBKFU7enxU6Mx2DMtDhXavBs2G3SC1SpyDhJkOk5InIIMMEksw==}
     engines: {node: '>=0.6'}
 
   react-is@17.0.2:
@@ -2511,7 +2511,7 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
-  qs@6.17.1:
+  qs@6.17.2:
     dependencies:
       es-define-property: 1.0.1
       side-channel: 1.1.1
