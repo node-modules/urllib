@@ -52,7 +52,7 @@
     "clean": "rm -rf dist && tsrs -b --clean",
     "prepublishOnly": "vp run build",
     "prepare": "vp config --no-agent",
-    "fallow": "fallow dead-code --fail-on-issues",
+    "fallow": "fallow dead-code --fail-on-findings && fallow architecture --fail-on-findings",
     "check": "vp check",
     "check:fix": "vp check --fix"
   },
