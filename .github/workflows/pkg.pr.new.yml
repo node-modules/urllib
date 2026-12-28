@@ -1,5 +1,9 @@
 name: Publish Any Commit
-on: [push, pull_request]
+on:
+  # One event per commit: pkg.pr.new rejects a second publish of the same commit.
+  push:
+    branches: [master]
+  pull_request:
 
 permissions:
   contents: read

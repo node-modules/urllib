@@ -52,7 +52,7 @@
     "clean": "rm -rf dist && tsrs -b --clean",
     "prepublishOnly": "vp run build",
     "prepare": "vp config --no-agent",
-    "fallow": "fallow dead-code --fail-on-issues",
+    "fallow": "fallow dead-code --fail-on-findings && fallow architecture --fail-on-findings",
     "check": "vp check",
     "check:fix": "vp check --fix"
   },
@@ -76,7 +76,7 @@
     "@vitest/coverage-v8": "catalog:",
     "busboy": "^1.6.0",
     "cross-env": "^10.1.0",
-    "fallow": "^3.33.1",
+    "fallow": "^4.0.0",
     "iconv-lite": "^0.7.0",
     "proxy": "^4.0.0",
     "selfsigned": "^3.0.1",
