@@ -261,7 +261,7 @@ importers:
         version: 0.7.3
       proxy:
         specifier: ^4.0.0
-        version: 4.1.0(supports-color@5.5.0)
+        version: 4.2.0(supports-color@5.5.0)
       selfsigned:
         specifier: ^3.0.1
         version: 3.0.1
@@ -1382,8 +1382,8 @@ packages:
     resolution: {integrity: sha512-Qb1gy5OrP5+zDf2Bvnzdl3jsTf1qXVMazbvCoKhtKqVs4/YK4ozX4gKQJJVyNe+cajNPn0KoC0MC3FUmaHWEmQ==}
     engines: {node: ^10.13.0 || ^12.13.0 || ^14.15.0 || >=15.0.0}
 
-  proxy@4.1.0:
-    resolution: {integrity: sha512-X3gqRNkp5dLWQolWksIfFSltI0ls8oQ01+tckxnPoz3bQ5+OUsdE7bwX/i/Q3TDEG4gx2PQjc3D07dIx90CQdg==}
+  proxy@4.2.0:
+    resolution: {integrity: sha512-OVaMTmW63Lse7C6dG6ivjoalMldantSWDg3pI3Ob85Vd6yfiZq4c3Z3nBCryaMfqyvbPHMvyPV+J/h8ZmpoJ/w==}
     engines: {node: '>= 20'}
     hasBin: true
 
@@ -2422,7 +2422,7 @@ snapshots:
       ansi-styles: 5.2.0
       react-is: 17.0.2
 
-  proxy@4.1.0(supports-color@5.5.0):
+  proxy@4.2.0(supports-color@5.5.0):
     dependencies:
       args: 5.0.3
       debug: 4.4.3(supports-color@5.5.0)
